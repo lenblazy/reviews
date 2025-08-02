@@ -1,16 +1,53 @@
 import { useEffect, useState } from "react";
 import reviews from "./data";
+import { FaChevronLeft, FaChevronRight, FaQuoteRight } from "react-icons/fa";
 
 const App = () => {
-  const [index, setIndex] = useState(1);
-
+  const [index, setIndex] = useState(0);
   const { name, job, image, text } = reviews[index];
 
+  const nextReview = () => {
+    setIndex((prevIndex) => (prevIndex + 1) % reviews.length);
+  };
+
+  const prevReview = () => {
+    setIndex((prevIndex) => (prevIndex - 1 + reviews.length) % reviews.length);
+  };
+
+  const randomReview = () => {
+    let randomIndex = Math.floor(Math.random() * reviews.length);
+    if (randomIndex === index) {
+      randomIndex = index + 1;
+    }
+    const newIndex = randomIndex % reviews.length;
+    setIndex(newIndex);
+  };
+
   return (
-    <div>
-      <h2>Reviews Starter</h2>
-      <h5>{name}</h5>
-    </div>
+    <main>
+      <article className="review">
+        <div className="img-container">
+          <img src={image} alt={name} className="person-img" />
+          <span className="quote-icon">
+            <FaQuoteRight />
+          </span>
+        </div>
+        <h4 className="author">{name}</h4>
+        <p className="job">{job}</p>
+        <p className="info">{text}</p>
+        <div className="btn-container">
+          <button className="prev-btn" onClick={prevReview}>
+            <FaChevronLeft />
+          </button>
+          <button className="next-btn" onClick={nextReview}>
+            <FaChevronRight />
+          </button>
+        </div>
+        <button className="btn btn-hipster" onClick={randomReview}>
+          Surprise Me
+        </button>
+      </article>
+    </main>
   );
 };
 export default App;
